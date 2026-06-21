@@ -6,6 +6,7 @@ import 'package:appflowy/generated/locale_keys.g.dart';
 import 'package:appflowy/plugins/document/application/document_appearance_cubit.dart';
 import 'package:appflowy/plugins/document/presentation/editor_style.dart';
 import 'package:appflowy/shared/af_role_pb_extension.dart';
+import 'package:appflowy/shared/feature_flags.dart';
 import 'package:appflowy/shared/google_fonts_extension.dart';
 import 'package:appflowy/util/font_family_extension.dart';
 import 'package:appflowy/workspace/application/appearance_defaults.dart';
@@ -177,6 +178,13 @@ class SettingsWorkspaceView extends StatelessWidget {
               SettingsCategory(
                 title: LocaleKeys.settings_workspacePage_language_title.tr(),
                 children: const [LanguageDropdown()],
+              ),
+              const SettingsCategorySpacer(),
+
+              // Daily Note feature toggle (off by default, experimental).
+              SettingsCategory(
+                title: 'Daily Note',
+                children: const [DailyNoteSwitcher()],
               ),
               const SettingsCategorySpacer(),
 
@@ -459,6 +467,43 @@ class EnableRTLItemsSwitcher extends StatelessWidget {
           onChanged: (value) => context
               .read<AppearanceSettingsCubit>()
               .setEnableRTLToolbarItems(value),
+        ),
+      ],
+    );
+  }
+}
+
+/// Toggles the Daily Note feature flag on/off.
+///
+/// [FeatureFlag] is not reactive (it has no cubit), so this is a
+/// [StatefulWidget] that persists the change with `update` and then calls
+/// `setState` to refresh the toggle, mirroring the FeatureFlags settings page.
+@visibleForTesting
+class DailyNoteSwitcher extends StatefulWidget {
+  const DailyNoteSwitcher({super.key});
+
+  @override
+  State<DailyNoteSwitcher> createState() => _DailyNoteSwitcherState();
+}
+
+class _DailyNoteSwitcherState extends State<DailyNoteSwitcher> {
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const Expanded(
+          child: FlowyText.regular(
+            'Show the Daily Note button in the sidebar',
+            fontSize: 16,
+          ),
+        ),
+        const HSpace(16),
+        Toggle(
+          value: FeatureFlag.dailyNote.isOn,
+          onChanged: (value) async {
+            await FeatureFlag.dailyNote.update(value);
+            if (mounted) setState(() {});
+          },
         ),
       ],
     );
