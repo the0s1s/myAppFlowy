@@ -19,6 +19,7 @@ enum PluginType {
   calendar,
   databaseDocument,
   chat,
+  dailyNote,
 }
 
 typedef PluginId = String;

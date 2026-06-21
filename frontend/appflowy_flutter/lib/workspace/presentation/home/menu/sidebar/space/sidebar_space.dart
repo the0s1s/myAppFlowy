@@ -10,6 +10,7 @@ import 'package:appflowy/workspace/presentation/home/menu/menu_shared_state.dart
 import 'package:appflowy/workspace/presentation/home/menu/sidebar/favorites/favorite_folder.dart';
 import 'package:appflowy/workspace/presentation/home/menu/sidebar/space/create_space_popup.dart';
 import 'package:appflowy/workspace/presentation/home/menu/sidebar/space/shared_widget.dart';
+import 'package:appflowy/workspace/presentation/home/menu/sidebar/shared/sidebar_daily_note_button.dart';
 import 'package:appflowy/workspace/presentation/home/menu/sidebar/space/sidebar_space_header.dart';
 import 'package:appflowy_backend/protobuf/flowy-folder/view.pb.dart'
     hide AFRolePB;
@@ -73,6 +74,11 @@ class SidebarSpace extends StatelessWidget {
                 key: ValueKey(currentWorkspaceId),
                 workspaceId: currentWorkspaceId,
               ),
+            ],
+
+            // daily note (opens the view-less Daily Note page)
+            if (FeatureFlag.dailyNote.isOn) ...[
+              const SidebarDailyNoteButton(),
             ],
 
             // spaces

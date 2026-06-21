@@ -6,6 +6,7 @@ import 'package:appflowy/plugins/database_document/database_document_plugin.dart
 import 'package:appflowy/startup/plugin/plugin.dart';
 import 'package:appflowy/startup/startup.dart';
 import 'package:appflowy/plugins/blank/blank.dart';
+import 'package:appflowy/plugins/daily_note/daily_note.dart';
 import 'package:appflowy/plugins/document/document.dart';
 import 'package:appflowy/plugins/trash/trash.dart';
 
@@ -20,6 +21,10 @@ class PluginLoadTask extends LaunchTask {
     await super.initialize(context);
 
     registerPlugin(builder: BlankPluginBuilder(), config: BlankPluginConfig());
+    registerPlugin(
+      builder: DailyNotePluginBuilder(),
+      config: DailyNotePluginConfig(),
+    );
     registerPlugin(builder: TrashPluginBuilder(), config: TrashPluginConfig());
     registerPlugin(builder: DocumentPluginBuilder());
     registerPlugin(builder: GridPluginBuilder(), config: GridPluginConfig());
