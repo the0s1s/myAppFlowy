@@ -1,4 +1,5 @@
 import 'package:appflowy/generated/flowy_svgs.g.dart';
+import 'package:appflowy/plugins/daily_note/presentation/daily_note_page.dart';
 import 'package:appflowy/startup/plugin/plugin.dart';
 import 'package:appflowy/workspace/presentation/home/home_stack.dart';
 import 'package:appflowy_backend/protobuf/flowy-folder/view.pbenum.dart';
@@ -60,18 +61,8 @@ class DailyNotePluginWidgetBuilder extends PluginWidgetBuilder
     required bool shrinkWrap,
     Map<String, dynamic>? data,
   }) =>
-      const _DailyNotePlaceholder();
+      const DailyNotePage();
 
   @override
   List<NavigationItem> get navigationItems => [this];
-}
-
-// TODO(daily-note): replaced by the real DailyNotePage in the next commit.
-class _DailyNotePlaceholder extends StatelessWidget {
-  const _DailyNotePlaceholder();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Center(child: FlowyText.medium('Daily Note (coming soon)'));
-  }
 }
