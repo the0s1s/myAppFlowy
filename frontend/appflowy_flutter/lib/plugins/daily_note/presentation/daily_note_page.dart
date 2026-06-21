@@ -1,10 +1,13 @@
+import 'package:appflowy/features/page_access_level/logic/page_access_level_bloc.dart';
 import 'package:appflowy/features/workspace/logic/workspace_bloc.dart';
 import 'package:appflowy/generated/flowy_svgs.g.dart';
 import 'package:appflowy/plugins/daily_note/application/daily_note_bloc.dart';
 import 'package:appflowy/plugins/document/document_page.dart';
 import 'package:appflowy/shared/icon_emoji_picker/tab.dart';
+import 'package:appflowy/workspace/application/view_info/view_info_bloc.dart';
 import 'package:appflowy/workspace/presentation/widgets/date_picker/desktop_date_picker.dart';
 import 'package:appflowy_backend/protobuf/flowy-database2/protobuf.dart';
+import 'package:appflowy_backend/protobuf/flowy-folder/protobuf.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flowy_infra_ui/flowy_infra_ui.dart';
 import 'package:flutter/material.dart';
@@ -213,19 +216,46 @@ class _Body extends StatelessWidget {
 
     final note = state.currentNote;
     if (note != null) {
-      return DocumentPage(
-        key: ValueKey(note.id),
-        view: note,
+      return _EmbeddedDocument(view: note);
+    }
+
+    return const _EmptyState();
+  }
+}
+
+/// Embeds a document editor for [view]. [DocumentPage] expects a [ViewInfoBloc]
+/// and a [PageAccessLevelBloc] above it (normally supplied by the document
+/// plugin), so we provide them here, scoped to the note's id.
+class _EmbeddedDocument extends StatelessWidget {
+  const _EmbeddedDocument({required this.view});
+
+  final ViewPB view;
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiBlocProvider(
+      key: ValueKey(view.id),
+      providers: [
+        BlocProvider<ViewInfoBloc>(
+          create: (_) =>
+              ViewInfoBloc(view: view)..add(const ViewInfoEvent.started()),
+        ),
+        BlocProvider<PageAccessLevelBloc>(
+          create: (_) => PageAccessLevelBloc(view: view)
+            ..add(const PageAccessLevelEvent.initial()),
+        ),
+      ],
+      child: DocumentPage(
+        key: ValueKey(view.id),
+        view: view,
         onDeleted: () {},
         tabs: const [
           PickerTabType.emoji,
           PickerTabType.icon,
           PickerTabType.custom,
         ],
-      );
-    }
-
-    return const _EmptyState();
+      ),
+    );
   }
 }
 
