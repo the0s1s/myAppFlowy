@@ -44,6 +44,11 @@ enum FeatureFlag {
   // used for the shared section
   sharedSection,
 
+  // used for the daily note feature
+  // if it's on, the "Daily Note" button shows in the sidebar and opens the
+  // daily note page (a per-day document editor)
+  dailyNote,
+
   // used for ignore the conflicted feature flag
   unknown;
 
@@ -128,6 +133,8 @@ enum FeatureFlag {
       case FeatureFlag.membersSettings:
         return true;
       case FeatureFlag.sharedSection:
+      // off by default; toggled on from Settings -> Workspace
+      case FeatureFlag.dailyNote:
       case FeatureFlag.unknown:
         return false;
     }
@@ -153,6 +160,8 @@ enum FeatureFlag {
         return 'if it\'s on, the inline sub-page mention feature will be available';
       case FeatureFlag.sharedSection:
         return 'if it\'s on, the shared section will be available';
+      case FeatureFlag.dailyNote:
+        return 'if it\'s on, the Daily Note button will be available in the sidebar';
       case FeatureFlag.unknown:
         return '';
     }

@@ -125,4 +125,10 @@ class KVKeys {
   /// The value is a boolean string
   static const String hasClickedUpgradeToProButton =
       'hasClickedUpgradeToProButton';
+
+  /// The id of the "Daily Notes" container folder used by the Daily Note feature.
+  ///
+  /// The value is a view id string. It is created once (find-or-create) and all
+  /// per-day notes (named "YYYY-MM-DD") live inside this folder.
+  static const String dailyNotesFolderId = 'dailyNotesFolderId';
 }
